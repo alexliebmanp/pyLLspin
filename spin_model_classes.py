@@ -278,7 +278,7 @@ class SpinModel:
         self.experiments[experiment]['q1'] = np.array(q1amps)
         self.experiments[experiment]['q2'] = np.array(q2amps)
     
-    def plot_groundstate_properties(self, experiment):
+    def plot_groundstate_properties(self, experiment, set_kwargs={}):
 
         hs = self.experiments[experiment]['fields']
         energies = self.experiments[experiment]['energies']
@@ -301,6 +301,8 @@ class SpinModel:
         ax[2].set(xlabel=r'$H_x$', ylabel='Scattering Amplitude')
         ax[2].legend()
         ax[1].legend()
+        for a in ax:
+            a.set(**set_kwargs)
         fig.suptitle(experiment)
         fig.tight_layout()
         plt.show()
